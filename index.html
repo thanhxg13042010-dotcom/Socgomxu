@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sóc Gom Hạt</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+body{font-family:sans-serif;text-align:center;padding:40px 20px;background:#fff8ec}
+button{font-size:20px;padding:16px 24px;border:0;border-radius:16px;background:#f59e0b;color:white}
+</style>
+</head>
+<body>
+<h1>🐿️ Sóc Gom Hạt</h1>
+<p>Xem quảng cáo nhận hạt nha!</p>
+<button onclick="xem()">📺 Xem quảng cáo</button>
+<p id="t"></p>
+<script>
+Telegram.WebApp.ready();
+function xem(){
+ document.getElementById('t').innerText='Đang chờ gắn quảng cáo...';
+}
+</script>
+</body>
+</html>

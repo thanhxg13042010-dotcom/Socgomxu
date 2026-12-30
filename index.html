@@ -21,6 +21,9 @@ button:disabled{background:#bbb}
 <p>Xem quảng cáo nhận 10 hạt nha!</p>
 <p>Hôm nay đã xem: <span id="lan">0</span>/20 lần</p>
 <button id="btn" onclick="xem()">📺 Xem quảng cáo</button>
+<h2>💰 <span id="vnd">0</span>đ</h2>
+<p>Quy đổi: 1.000 hạt = 100đ</p>
+<button onclick="quyDoi()">💱 Quy đổi hạt</button>
 <p id="msg"></p>
 
 <script>
@@ -51,7 +54,24 @@ function ve() {
   localStorage.setItem("lan", lan);
 }
 ve();
+let vnd = +localStorage.getItem("vnd") || 0;
+document.getElementById("vnd").textContent = vnd.toLocaleString("vi-VN");
 
+function quyDoi() {
+  if (hat < 1000) {
+    msg.textContent = "Cần đủ 1.000 hạt mới quy đổi được nha!";
+    return;
+  }
+  let so = Math.floor(hat / 1000) * 1000;
+  let tien = so / 10;
+  if (!confirm("Đổi " + so.toLocaleString("vi-VN") + " hạt lấy " + tien.toLocaleString("vi-VN") + "đ nha?")) return;
+  hat -= so;
+  vnd += tien;
+  localStorage.setItem("vnd", vnd);
+  document.getElementById("vnd").textContent = vnd.toLocaleString("vi-VN");
+  ve();
+  msg.textContent = "✅ Đã đổi " + so.toLocaleString("vi-VN") + " hạt, +" + tien.toLocaleString("vi-VN") + "đ";
+  }
 document.getElementById("soc").onclick = () => { hat++; ve(); };
 
 function demCho() {

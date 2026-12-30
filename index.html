@@ -2,35 +2,98 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sóc Gom Hạt</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src='//libtl.com/sdk.js' data-zone='12604609' data-sdk='show_12604609'></script>
 <style>
-body{font-family:sans-serif;text-align:center;padding:40px 20px;background:#fff8ec}
-button{font-size:20px;padding:16px 24px;border:0;border-radius:16px;background:#f59e0b;color:white}
-#hat{font-size:28px;font-weight:bold}
+body{font-family:sans-serif;text-align:center;background:#fff7e6;padding:20px}
+#soc{font-size:110px;cursor:pointer;user-select:none}
+button{background:#ff9800;color:#fff;border:0;padding:16px 24px;border-radius:16px;font-size:18px;width:90%}
+button:disabled{background:#bbb}
 </style>
 </head>
 <body>
 <h1>🐿️ Sóc Gom Hạt</h1>
-<p id="hat">🌰 0 hạt</p>
+<div id="soc">🐿️</div>
+<p>Bấm vào sóc để gom hạt</p>
+<h2>🌰 <span id="hat">0</span> hạt</h2>
 <p>Xem quảng cáo nhận 10 hạt nha!</p>
-<button onclick="xem()">📺 Xem quảng cáo</button>
-<p id="t"></p>
+<p>Hôm nay đã xem: <span id="lan">0</span>/20 lần</p>
+<button id="btn" onclick="xem()">📺 Xem quảng cáo</button>
+<p id="msg"></p>
+
 <script>
+const XEM_TOI_THIEU = 15;
+const DOI = 600;
+const MAX_NGAY = 20;
+
 Telegram.WebApp.ready();
-let hat=+localStorage.getItem('hat')||0;
-function ve(){document.getElementById('hat').innerText='🌰 '+hat+' hạt'}
+Telegram.WebApp.expand();
+
+let hat = +localStorage.getItem("hat") || 0;
+let lan = +localStorage.getItem("lan") || 0;
+let homNay = new Date().toDateString();
+if (localStorage.getItem("ngay") !== homNay) {
+  lan = 0;
+  localStorage.setItem("ngay", homNay);
+}
+
+const btn = document.getElementById("btn");
+const msg = document.getElementById("msg");
+let dangXem = false;
+let hetCho = +localStorage.getItem("hetCho") || 0;
+
+function ve() {
+  document.getElementById("hat").textContent = hat;
+  document.getElementById("lan").textContent = lan;
+  localStorage.setItem("hat", hat);
+  localStorage.setItem("lan", lan);
+}
 ve();
-function xem(){
-document.getElementById('t').innerText='Đang tải quảng cáo...';
-show_12604609().then(()=>{
-hat+=10;localStorage.setItem('hat',hat);ve();
-document.getElementById('t').innerText='🎉 +10 hạt nè!';
-}).catch(()=>{
-document.getElementById('t').innerText='Chưa có quảng cáo, thử lại sau nha';
-});
+
+document.getElementById("soc").onclick = () => { hat++; ve(); };
+
+function demCho() {
+  let con = Math.ceil((hetCho - Date.now()) / 1000);
+  if (con > 0) {
+    btn.disabled = true;
+    btn.textContent = "⏳ Đợi " + Math.floor(con/60) + ":" + String(con%60).padStart(2,"0") + " nữa";
+    setTimeout(demCho, 500);
+  } else if (!dangXem) {
+    btn.disabled = lan >= MAX_NGAY;
+    btn.textContent = lan >= MAX_NGAY ? "Hết lượt hôm nay rồi" : "📺 Xem quảng cáo";
+  }
+}
+demCho();
+
+async function xem() {
+  if (dangXem || lan >= MAX_NGAY || Date.now() < hetCho) return;
+  dangXem = true;
+  btn.disabled = true;
+  btn.textContent = "📺 Đang xem... đừng tắt sớm nha";
+  msg.textContent = "";
+
+  let batDau = Date.now();
+  try {
+    await show_12604609();
+    let daXem = (Date.now() - batDau) / 1000;
+    if (daXem < XEM_TOI_THIEU) {
+      msg.textContent = "❌ Xem chưa đủ 15 giây, không có hạt đâu";
+    } else {
+      hat += 10;
+      lan++;
+      msg.textContent = "🎉 Nhận 10 hạt rồi nè";
+    }
+  } catch (e) {
+    msg.textContent = "❌ Chưa xem hết quảng cáo";
+  }
+
+  dangXem = false;
+  hetCho = Date.now() + DOI * 1000;
+  localStorage.setItem("hetCho", hetCho);
+  ve();
+  demCho();
 }
 </script>
 </body>

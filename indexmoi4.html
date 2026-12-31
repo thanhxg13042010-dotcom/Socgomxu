@@ -66,7 +66,7 @@ function chuyenBot(){
  document.getElementById("vnd").textContent=vnd.toLocaleString("vi-VN");
  Telegram.WebApp.sendData(JSON.stringify({amt:amt}));
 }
-function guiBxh(){let t=+localStorage.getItem("tong")||lan;Telegram.WebApp.sendData(JSON.stringify({ads:t}));}
+function guiBxh(){let t=+localStorage.getItem("tongqc")||lan;Telegram.WebApp.sendData(JSON.stringify({ads:t}));}
 function quyDoi() {
   if (hat < 1000) {
     msg.textContent = "Cần đủ 1.000 hạt mới quy đổi được nha!";
@@ -116,7 +116,7 @@ async function xem() {
       msg.textContent = "❌ Xem chưa đủ 15 giây, không có hạt đâu";(msg.textContent="❌ Video này KHÔNG được tính hạt!\nBạn mới xem "+Math.floor(daXem)+" giây, cần xem đủ 15 giây nha.");
     } else {
       hat += 10;
-      lan++;localStorage.setItem('tong',(+localStorage.getItem('tong')||lan)+1);
+      lan++;localStorage.setItem('tongqc',(+localStorage.getItem('tongqc')||lan)+1);
       msg.textContent = "🎉 Nhận 10 hạt: "+JSON.stringify(kq)+"";
     }
   } catch (e) {

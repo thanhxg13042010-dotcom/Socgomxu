@@ -24,6 +24,7 @@ button:disabled{background:#bbb}
 <h2>💰 <span id="vnd">0</span>đ</h2>
 <p>Quy đổi: 1.000 hạt = 100đ</p>
 <button onclick="quyDoi()">💱 Quy đổi hạt</button>
+<button onclick="chuyenBot()">💸 Chuyển tiền qua bot</button>
 <p id="msg"></p>
 
 <script>
@@ -57,6 +58,13 @@ ve();
 let vnd = +localStorage.getItem("vnd") || 0;
 document.getElementById("vnd").textContent = vnd.toLocaleString("vi-VN");
 
+function chuyenBot(){
+ if(vnd<100){msg.textContent="Cần ít nhất 100đ mới chuyển được nha!";return;}
+ if(!confirm("Chuyển "+vnd.toLocaleString("vi-VN")+"đ qua ví hạt bên bot nha?"))return;
+ let amt=vnd;vnd=0;localStorage.setItem("vnd",0);
+ document.getElementById("vnd").textContent="0";
+ Telegram.WebApp.sendData(JSON.stringify({amt:amt}));
+}
 function quyDoi() {
   if (hat < 1000) {
     msg.textContent = "Cần đủ 1.000 hạt mới quy đổi được nha!";

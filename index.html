@@ -36,7 +36,7 @@ Telegram.WebApp.ready();
 Telegram.WebApp.expand();
 
 let hat = +localStorage.getItem("hat") || 0;
-hat=+new URLSearchParams(location.search).get("hat")||hat;
+hat=+new URLSearchParams(location.search).get("hat");
 let lan = +localStorage.getItem("lan") || 0;
 let homNay = new Date().toDateString();
 if (localStorage.getItem("ngay") !== homNay) {

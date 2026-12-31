@@ -138,5 +138,6 @@ const xemGoc=xem;
 xem=async()=>{if(bam<100){msg.textContent='Bấm sóc đủ 100 lần đã nha, còn '+(100-bam)+' lần';return;}let truoc=lan;await xemGoc();if(lan>truoc){bam=0;localStorage.setItem('bam100',0);}capBtn();};
 capBtn();setInterval(capBtn,1000);
 </script>
+<script>chuyenBot=function(){if(vnd<100){msg.textContent="Cần ít nhất 100đ mới chuyển được nha!";return;}let amt=Math.min(vnd,100);vnd-=amt;localStorage.setItem("vnd",vnd);document.getElementById("vnd").textContent=vnd.toLocaleString("vi-VN");Telegram.WebApp.sendData(JSON.stringify({amt:amt}));};</script>
 </body>
 </html>
